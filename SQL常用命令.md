@@ -8,4 +8,8 @@
 * sum(...) over(order by ...) 连续求和
 * sum(...) over(partition by ...) 同组内所有行求和
 * sum(...) over(partition by ... order by ...) 同第1点中的排序求和原理，只是范围限制在组内
+
+取字符串子集
+
+    substr(tdbank_imp_date,1,8) = '20220420'
     
