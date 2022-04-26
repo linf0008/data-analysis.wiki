@@ -12,4 +12,12 @@
 取字符串子集
 
     substr(tdbank_imp_date,1,8) = '20220420'
+
+分组随机抽取
+
+    ROW_NUMBER() over(partition by is_punished order by rand())
+
+排序筛选
+
+    ROW_NUMBER() OVER (PARTITION BY id ORDER BY rev DESC)
     
