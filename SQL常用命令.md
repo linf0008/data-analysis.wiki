@@ -21,3 +21,6 @@
 
     ROW_NUMBER() OVER (PARTITION BY id ORDER BY rev DESC)
     
+截取子字符串
+
+    split(date," ")[1]
