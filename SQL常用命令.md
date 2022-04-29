@@ -24,3 +24,7 @@
 截取子字符串
 
     split(date," ")[1]
+
+按照条件统计 - 主动挂车3局
+
+    count(distinct if(initiative_battleid_cnt>2,openid,null))
