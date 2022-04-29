@@ -28,3 +28,4 @@
 按照条件统计 - 主动挂车3局
 
     count(distinct if(initiative_battleid_cnt>2,openid,null))
+    count(if( strSysLang = 'ar', openid_, null ))
