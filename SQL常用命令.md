@@ -29,3 +29,10 @@
 
     count(distinct if(initiative_battleid_cnt>2,openid,null))
     count(if( strSysLang = 'ar', openid_, null ))
+
+返回当前绑定渠道
+
+    ROW_NUMBER() OVER (PARTITION BY openid ORDER BY openid_COUNT_DISTINCT DESC)	
+    row_number = 1
+
+
