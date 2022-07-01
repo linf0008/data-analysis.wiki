@@ -30,6 +30,10 @@
     count(distinct if(initiative_battleid_cnt>2,openid,null))
     count(if( strSysLang = 'ar', openid_, null ))
 
+按照条件统计 - 人数统计
+
+    count(distinct openid,dteventtime)
+
 返回当前绑定渠道
 
     ROW_NUMBER() OVER (PARTITION BY openid ORDER BY openid_COUNT_DISTINCT DESC)	
