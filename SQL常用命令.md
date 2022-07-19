@@ -39,4 +39,8 @@
     ROW_NUMBER() OVER (PARTITION BY openid ORDER BY openid_COUNT_DISTINCT DESC)	
     row_number = 1
 
+正则表达式
 
+    chatcontents LIKE "%挂%"
+    chatcontents regexp '.*[0-9]{5,}.*'
+    substr(vclientip, 0,locate('.',vclientip, locate('.',vclientip, locate('.',vclientip, 1)+1)+1)-1)
