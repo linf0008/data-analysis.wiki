@@ -44,3 +44,4 @@
     chatcontents LIKE "%挂%"
     chatcontents regexp '.*[0-9]{5,}.*'
     substr(vclientip, 0,locate('.',vclientip, locate('.',vclientip, locate('.',vclientip, 1)+1)+1)-1)
+    regexp_extract(rankflow,'1-3113-([0-9]+)',1)
