@@ -45,3 +45,19 @@
     chatcontents regexp '.*[0-9]{5,}.*'
     substr(vclientip, 0,locate('.',vclientip, locate('.',vclientip, locate('.',vclientip, 1)+1)+1)-1)
     regexp_extract(rankflow,'1-3113-([0-9]+)',1)
+
+同时排序两个columns - 需要先列转行 然后rank 然后再行转列
+
+    SELECT Id, Name, 
+        MAX(CASE WHEN qname = 'q1' THEN SEQ END),
+        MAX(CASE WHEN qname = 'q2' THEN SEQ END),
+        MAX(CASE WHEN qname = 'q3 'THEN SEQ END),
+        MAX(CASE WHEN qname = 'q4 'THEN SEQ END)
+    FROM (SELECT t.*, tt.*, 
+              DENSE_RANK() OVER (PARTITION BY t.Name ORDER BY tt.qq DESC) AS SEQ
+       FROM @temp t CROSS APPLY
+            ( VALUES (q1, 'q1'), (q2, 'q2'), (q3, 'q3'), (q4, 'q4') 
+            ) tt(qq, qname)
+      ) t
+    GROUP BY t.Id, t.Name;
+
