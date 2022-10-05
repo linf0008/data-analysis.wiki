@@ -77,6 +77,7 @@
     WHERE timestamp BETWEEN '2012-05-25 00:00:00' AND '2012-05-25 23:59:59' OR timestamp >= '2012-09-01'
 
 返回最近date所在行的信息
+
     select firstname, surname, joindate
 	from cd.members
 	where joindate = 
