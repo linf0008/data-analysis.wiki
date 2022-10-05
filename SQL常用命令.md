@@ -71,3 +71,8 @@
 	end as cost
     from cd.facilities;  
 
+判断时间
+
+    SELECT * FROM table
+    WHERE timestamp BETWEEN '2012-05-25 00:00:00' AND '2012-05-25 23:59:59' OR timestamp >= '2012-09-01'
+
