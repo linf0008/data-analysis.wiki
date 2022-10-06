@@ -183,3 +183,7 @@ Inline定义一个database
 		and starttime < '2013-01-01'
 	group by rollup(facid, month)
     order by facid, month; 
+
+保留两位小数
+
+    trim(to_char(sum(bks.slots)/2.0, '9999999999999999D99'))
