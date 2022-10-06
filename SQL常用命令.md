@@ -173,3 +173,13 @@ Inline定义一个database
     select facid, totalslots 
 	from sum
 	where totalslots = (select max(totalslots) from sum);
+
+实现所有级别的aggregation
+
+    select facid, extract(month from starttime) as month, sum(slots) as slots
+	from cd.bookings
+	where
+		starttime >= '2012-01-01'
+		and starttime < '2013-01-01'
+	group by rollup(facid, month)
+    order by facid, month; 
