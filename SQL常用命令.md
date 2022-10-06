@@ -107,3 +107,9 @@ join三个表 + concat用法
 	where
 		facs.name in ('Tennis Court 2','Tennis Court 1')
     order by member, facility 
+
+增加一行信息
+
+    insert into cd.facilities
+    (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)
+    values (9, 'Spa', 20, 30, 100000, 800); 
