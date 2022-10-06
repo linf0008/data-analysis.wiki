@@ -125,3 +125,12 @@ join三个表 + concat用法
         membercost = 6,
         guestcost = 30
     where facid in (0,1); 
+
+根据其他行信息更改某一行数据
+
+    update cd.facilities facs
+    set
+        membercost = facs2.membercost * 1.1,
+        guestcost = facs2.guestcost * 1.1
+    from (select * from cd.facilities where facid = 0) facs2
+    where facs.facid = 1;
