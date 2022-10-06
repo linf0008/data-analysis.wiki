@@ -121,5 +121,7 @@ join三个表 + concat用法
 更改表中数据
 
     update cd.facilities
-    set initialoutlay = 10000
-    where facid = 1;  
+    set
+        membercost = 6,
+        guestcost = 30
+    where facid in (0,1); 
