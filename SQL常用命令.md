@@ -155,3 +155,11 @@ join三个表 + concat用法
 	where extract(year from starttime) = 2012
 	group by facid, month
     order by facid, month;  
+
+过滤aggregate functions输出的结果
+
+    select facid, sum(slots) as "Total Slots"
+        from cd.bookings
+        group by facid
+        having sum(slots) > 1000
+        order by facid 
