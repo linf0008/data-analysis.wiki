@@ -108,7 +108,7 @@ join三个表 + concat用法
 		facs.name in ('Tennis Court 2','Tennis Court 1')
     order by member, facility 
 
-增加一行信息
+在表里增加一行信息
 
     insert into cd.facilities
     (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)
@@ -117,3 +117,9 @@ join三个表 + concat用法
     insert into cd.facilities
     (facid, name, membercost, guestcost, initialoutlay, monthlymaintenance)
     select (select max(facid) from cd.facilities)+1, 'Spa', 20, 30, 100000, 800
+
+更改表中数据
+
+    update cd.facilities
+    set initialoutlay = 10000
+    where facid = 1;  
