@@ -148,3 +148,10 @@ join三个表 + concat用法
     delete from cd.members where memid not in (select memid from cd.bookings)
     delete from cd.members mems where not exists (select 1 from cd.bookings where memid = mems.memid);
         
+按照月份统计
+
+    select facid, extract(month from starttime) as month, sum(slots) as "Total Slots"
+	from cd.bookings
+	where extract(year from starttime) = 2012
+	group by facid, month
+    order by facid, month;  
