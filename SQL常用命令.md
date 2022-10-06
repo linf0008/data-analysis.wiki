@@ -134,3 +134,9 @@ join三个表 + concat用法
         guestcost = facs2.guestcost * 1.1
     from (select * from cd.facilities where facid = 0) facs2
     where facs.facid = 1;
+
+删除 - 如果没有在另外一张表里出现过
+
+    delete from cd.members where memid not in (select memid from cd.bookings)
+    delete from cd.members mems where not exists (select 1 from cd.bookings where memid = mems.memid);
+        
