@@ -255,4 +255,11 @@ https://pgexercises.com/questions/aggregates/rollingavg.html
 		select 	cast(generate_series(timestamp '2012-08-01',
 			'2012-08-31','1 day') as date) as date
 	)  as dategen
-    order by dategen.date;  
+    order by dategen.date; 
+
+时间变量
+
+    select timestamp '2012-08-31 01:00:00'; 
+    select cast('2012-08-31 01:00:00' as timestamp);
+         
+ 
