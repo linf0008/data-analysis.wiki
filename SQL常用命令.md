@@ -205,3 +205,9 @@ Inline定义一个database
 		from cd.bookings
 		group by facid
 		) as sum2);
+
+    select facid, sum(slots) as total
+    from cd.bookings
+    group by facid
+    order by total desc
+    limit 1
