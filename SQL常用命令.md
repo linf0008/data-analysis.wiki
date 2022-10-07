@@ -232,6 +232,7 @@ Inline定义一个database
 
 
 计算rolling average of total revenue over the previous 15 days
+https://pgexercises.com/questions/aggregates/rollingavg.html
 
     select 	dategen.date,
 	(
