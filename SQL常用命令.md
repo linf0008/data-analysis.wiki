@@ -266,7 +266,9 @@ https://pgexercises.com/questions/aggregates/rollingavg.html
     # 生成一个月的时间数据
     select generate_series(timestamp '2012-10-01', timestamp '2012-10-31', interval '1 day') as ts;   
     # 获取date
-    select extract(day from timestamp '2012-08-31')       
+    select extract(day from timestamp '2012-08-31') 
+    # 获取秒数
+    select extract(epoch from (timestamp '2012-09-02 00:00:00' - '2012-08-31 01:00:00'));        
 
          
  
