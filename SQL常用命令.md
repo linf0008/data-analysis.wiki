@@ -269,7 +269,9 @@ https://pgexercises.com/questions/aggregates/rollingavg.html
     select extract(day from timestamp '2012-08-31') 
     # 获取秒数
     select extract(epoch from (timestamp '2012-09-02 00:00:00' - '2012-08-31 01:00:00'));    
-    cal.month + interval '1 month'    
+    cal.month + interval '1 month'   
+    # truncates a date to a given minute, hour, day, month
+    date_trunc('month',ts.testts) 
 
          
  
