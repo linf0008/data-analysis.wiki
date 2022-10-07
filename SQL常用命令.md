@@ -187,3 +187,12 @@ Inline定义一个database
 保留两位小数
 
     trim(to_char(sum(bks.slots)/2.0, '9999999999999999D99'))
+
+求aggregate后的最大值
+
+    select facid, total from (
+	select facid, sum(slots) total, rank() over (order by sum(slots) desc) rank
+        	from cd.bookings
+		group by facid
+	) as ranked
+	where rank = 1 
