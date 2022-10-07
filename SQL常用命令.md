@@ -184,9 +184,11 @@ Inline定义一个database
 	group by rollup(facid, month)
     order by facid, month; 
 
-保留两位小数
+保留两位小数 decimal place
 
     trim(to_char(sum(bks.slots)/2.0, '9999999999999999D99'))
+    select ROUND(CAST(longitude AS numeric),2) from my_points; 
+
 
 求aggregate后的最大值
 
