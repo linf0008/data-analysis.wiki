@@ -291,7 +291,8 @@ remove电话号码中除数字以外的字符
 
     select memid, regexp_replace(telephone, '[^0-9]', '', 'g') as telephone
 
-'''
+recursive用法
+``` 
 with recursive recommenders(recommender) as (
 	select recommendedby from cd.members where memid = 27
 	union all
@@ -305,7 +306,7 @@ select recs.recommender, mems.firstname, mems.surname
 	inner join cd.members mems
 		on recs.recommender = mems.memid
 order by memid desc          
-'''
+``` 
 
          
  
