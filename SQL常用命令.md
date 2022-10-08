@@ -293,19 +293,21 @@ remove电话号码中除数字以外的字符
 
 recursive用法 https://pgexercises.com/questions/recursive/getupward.html
 ``` 
-with recursive recommenders(recommender) as (
-	select recommendedby from cd.members where memid = 27
+with recursive recommenders(recommender, member) as (
+	select recommendedby, memid
+		from cd.members
 	union all
-	select mems.recommendedby
+	select mems.recommendedby, recs.member
 		from recommenders recs
 		inner join cd.members mems
 			on mems.memid = recs.recommender
 )
-select recs.recommender, mems.firstname, mems.surname
+select recs.member member, recs.recommender, mems.firstname, mems.surname
 	from recommenders recs
-	inner join cd.members mems
+	inner join cd.members mems		
 		on recs.recommender = mems.memid
-order by memid desc          
+	where recs.member = 22 or recs.member = 12
+order by recs.member asc, recs.recommender desc          
 ``` 
 
          
