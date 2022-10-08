@@ -310,5 +310,13 @@ select recs.member member, recs.recommender, mems.firstname, mems.surname
 order by recs.member asc, recs.recommender desc          
 ``` 
 
+Preceding and Following用法
+```
+select
+name, weight,
+min(weight) over (order by name ROWS between 1 preceding and 1 following)
+from runners order by name
+```
+
          
  
