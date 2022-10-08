@@ -291,7 +291,7 @@ remove电话号码中除数字以外的字符
 
     select memid, regexp_replace(telephone, '[^0-9]', '', 'g') as telephone
 
-recursive用法
+recursive用法 https://pgexercises.com/questions/recursive/getupward.html
 ``` 
 with recursive recommenders(recommender) as (
 	select recommendedby from cd.members where memid = 27
