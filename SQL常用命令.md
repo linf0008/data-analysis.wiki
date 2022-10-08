@@ -285,7 +285,11 @@ https://pgexercises.com/questions/aggregates/rollingavg.html
     select memid, telephone from cd.members where telephone similar to '%[()]%';
 
 padding zipcode到五位数
-    select lpad(cast(zipcode as char(5)),5,'0') zip from cd.members order by zip          
+    select lpad(cast(zipcode as char(5)),5,'0') zip from cd.members order by zip  
+
+remove电话号码中除数字以外的字符
+
+    select memid, regexp_replace(telephone, '[^0-9]', '', 'g') as telephone        
 
 
          
