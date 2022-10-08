@@ -275,5 +275,9 @@ https://pgexercises.com/questions/aggregates/rollingavg.html
     # truncates a date to a given minute, hour, day, month
     date_trunc('month',ts.testts) 
 
+字符串操作
+
+    upper(name) like 'TENNIS%'
+
          
  
