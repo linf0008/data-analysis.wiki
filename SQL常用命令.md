@@ -289,8 +289,23 @@ padding zipcode到五位数
 
 remove电话号码中除数字以外的字符
 
-    select memid, regexp_replace(telephone, '[^0-9]', '', 'g') as telephone        
+    select memid, regexp_replace(telephone, '[^0-9]', '', 'g') as telephone
 
+'''
+with recursive recommenders(recommender) as (
+	select recommendedby from cd.members where memid = 27
+	union all
+	select mems.recommendedby
+		from recommenders recs
+		inner join cd.members mems
+			on mems.memid = recs.recommender
+)
+select recs.recommender, mems.firstname, mems.surname
+	from recommenders recs
+	inner join cd.members mems
+		on recs.recommender = mems.memid
+order by memid desc          
+'''
 
          
  
