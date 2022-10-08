@@ -277,7 +277,13 @@ https://pgexercises.com/questions/aggregates/rollingavg.html
 
 字符串操作
 
+
     upper(name) like 'TENNIS%'
+
+包含括号 -SIMILAR TO uses the '_' character to mean 'any character', and the '%' character to mean 'any string'.
+
+    select memid, telephone from cd.members where telephone ~ '[()]';          
+    select memid, telephone from cd.members where telephone similar to '%[()]%';
 
          
  
