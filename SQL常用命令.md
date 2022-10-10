@@ -352,4 +352,11 @@ select name, time,
 
 
 NTH_VALUE()函数返回expression窗口框架第N行的值。如果第N行不存在，则函数返回[NULL](https://www.begtut.com/mysql/mysql-null.html)。N必须是正整数，例如1,2和3。
+```
+select name, time,
+ nth_value(time, 3) over (order by time) - time as to_go_faster_to_make_podium,
+ nth_value(time, 2) over (order by time RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as time_of_second_runner,
+ ntile(2) over (order by time) as which_half
+ FROM runners order by time;
+```
 
