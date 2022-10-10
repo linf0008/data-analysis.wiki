@@ -332,4 +332,8 @@ select name, time,
 ```
 percent_rank() over (order by weight) * 100
 ```     
+统计cumulative distribution
+```
+select name, weight, cast(cume_dist() over (order by weight) * 100 as integer) as percent from cats order by weight
+```
  
