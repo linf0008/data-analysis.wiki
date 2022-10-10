@@ -350,5 +350,6 @@ select name, time,
 <img width="921" alt="image" src="https://user-images.githubusercontent.com/47627141/194845483-bb2acddd-42e0-4c6f-b3db-f5b86c6d5362.png">
 
 
+
 NTH_VALUE()函数返回expression窗口框架第N行的值。如果第N行不存在，则函数返回[NULL](https://www.begtut.com/mysql/mysql-null.html)。N必须是正整数，例如1,2和3。
 
