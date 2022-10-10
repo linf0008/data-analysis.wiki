@@ -327,5 +327,9 @@ select name, time,
  FROM runners order by time
 ```
 <img width="916" alt="image" src="https://user-images.githubusercontent.com/47627141/194810239-d5316f0c-02a1-4eba-a789-9bcf1a60a53b.png">
-       
+
+统计other cats weigh less than it的比率
+```
+percent_rank() over (order by weight) * 100
+```     
  
