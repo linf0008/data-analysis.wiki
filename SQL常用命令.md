@@ -318,5 +318,14 @@ min(weight) over (order by name ROWS between 1 preceding and 1 following)
 from runners order by name
 ```
 
-         
+Row_number, Rank and Dense_rank的区别
+```
+select name, time,
+ row_number() over (order by time),
+ rank() over (order by time),
+ dense_rank() over (order by time)
+ FROM runners order by time
+```
+<img width="916" alt="image" src="https://user-images.githubusercontent.com/47627141/194810239-d5316f0c-02a1-4eba-a789-9bcf1a60a53b.png">
+       
  
