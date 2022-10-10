@@ -336,4 +336,15 @@ percent_rank() over (order by weight) * 100
 ```
 select name, weight, cast(cume_dist() over (order by weight) * 100 as integer) as percent from cats order by weight
 ```
- 
+
+Lag and Lead用法
+These functions allow you to examine the next or previous row. You may then compare this value to the current row
+Consider a race where we wanted to see the time of the person in front of us and the amount of time we beat the person behind us by
+```
+select name, time,
+ lag(time, 1) over (order by time) as time_of_person_infront_of_me,
+ lead(time, 1) over (order by time) - time as how_much_i_was_infront_of_ther_person_behind_me
+ FROM runners order by time
+```
+
+<img width="921" alt="image" src="https://user-images.githubusercontent.com/47627141/194845483-bb2acddd-42e0-4c6f-b3db-f5b86c6d5362.png">
