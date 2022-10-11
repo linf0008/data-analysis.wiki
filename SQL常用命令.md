@@ -359,4 +359,7 @@ select name, time,
  ntile(2) over (order by time) as which_half
  FROM runners order by time;
 ```
-
+将空值替换成0
+```
+select name, weight, coalesce(weight - lag(weight, 1) over (order by weight), 0) as weight_to_lose FROM cats order by weight
+```
