@@ -377,3 +377,9 @@ Array Agg allows us to select several entries into one
 select array_agg(time) from runners
 ```
 <img width="196" alt="image" src="https://user-images.githubusercontent.com/47627141/195274259-894400e0-e895-4530-88fc-2ec2bb01be15.png">
+
+Window Clause - 出现重复性的over语句时可以使用
+```
+select name, weight, ntile(2) over ntile_window as by_half, ntile(3) over ntile_window as thirds, ntile(4) over ntile_window as quart from cats window ntile_window AS ( ORDER BY weight) order by weight, name
+```
+<img width="556" alt="image" src="https://user-images.githubusercontent.com/47627141/195278274-f3dfe22c-cb3f-4a04-9973-32372d56b33f.png">
