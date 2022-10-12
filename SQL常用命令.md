@@ -371,3 +371,9 @@ avg(time) as avg_time,
 avg(time) filter (where weight < 90) as light_runners_time
 from runners group by country
 ```
+
+Array Agg allows us to select several entries into one
+```
+select array_agg(time) from runners
+```
+<img width="196" alt="image" src="https://user-images.githubusercontent.com/47627141/195274259-894400e0-e895-4530-88fc-2ec2bb01be15.png">
