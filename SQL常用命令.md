@@ -364,3 +364,10 @@ select name, time,
 select name, weight, coalesce(weight - lag(weight, 1) over (order by weight), 0) as weight_to_lose FROM cats order by weight
 select name, weight, breed, coalesce(cast(lead(weight, 1) over (partition by breed order by weight) as varchar), 'fattest cat') as next_heaviest from cats order by weight
 ```
+aggregate functions用filter过滤掉不符合条件的数据
+```
+select country,
+avg(time) as avg_time,
+avg(time) filter (where weight < 90) as light_runners_time
+from runners group by country
+```
