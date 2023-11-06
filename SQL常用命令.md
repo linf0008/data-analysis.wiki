@@ -383,3 +383,9 @@ Window Clause - 出现重复性的over语句时可以使用
 select name, weight, ntile(2) over ntile_window as by_half, ntile(3) over ntile_window as thirds, ntile(4) over ntile_window as quart from cats window ntile_window AS ( ORDER BY weight) order by weight, name
 ```
 <img width="556" alt="image" src="https://user-images.githubusercontent.com/47627141/195278274-f3dfe22c-cb3f-4a04-9973-32372d56b33f.png">
+
+
+提取姓氏
+```
+regexp_extract(nickname, '^(李|王|张|刘|陈|杨|赵|黄|周|吴|徐|孙|胡|朱|高|林|何|郭|马|罗|梁|宋|郑|谢|韩|唐|冯|于|董|萧|程|曹|袁|邓|许|傅|沈|曾|彭|吕|苏|卢|蒋|蔡|贾|丁|魏|薛|叶|阎)([\\x{4e00}-\\x{9fa5}]{1,2})$', 1) as surname
+```
